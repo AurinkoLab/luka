@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luka | Music & Robotics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #3b82f6;
+            --primary-indigo: #6366f1;
+            --primary-purple: #8b5cf6;
+            --accent-teal: #14b8a6;
+            --accent-amber: #f59e0b;
+            --dark-bg: #121826;
+            --darker-bg: #0f1420;
+            --light-text: #f3f4f6;
+            --muted-text: #9ca3af;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            overflow-x: hidden;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .font-mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+        
+        .text-primary {
+            color: var(--primary-blue);
+        }
+        
+        .text-accent {
+            color: var(--accent-teal);
+        }
+        
+        .bg-primary {
+            background-color: var(--primary-blue);
+        }
+        
+        .bg-primary-gradient {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-indigo), var(--primary-purple));
+        }
+        
+        .bg-accent {
+            background-color: var(--accent-teal);
+        }
+        
+        .border-primary {
+            border-color: var(--primary-blue);
+        }
+        
+        .border-accent {
+            border-color: var(--accent-teal);
+        }
+        
+        .music-card {
+            background: rgba(18, 24, 38, 0.8);
+            border: 1px solid;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .music-card-primary {
+            border-color: var(--primary-blue);
+        }
+        
+        .music-card-primary:hover {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        
+        .music-card-accent {
+            border-color: var(--accent-teal);
+        }
+        
+        .music-card-accent:hover {
+            box-shadow: 0 0 15px rgba(20, 184, 166, 0.5);
+        }
+        
+        .music-card-amber {
+            border-color: var(--accent-amber);
+        }
+        
+        .music-card-amber:hover {
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+        }
+        
+        .music-btn {
+            position: relative;
+            background: transparent;
+            border: 2px solid;
+            border-radius: 30px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .music-btn-primary {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+        
+        .music-btn-primary:hover {
+            background-color: var(--primary-blue);
+            color: var(--dark-bg);
+        }
+        
+        .music-btn-accent {
+            border-color: var(--accent-teal);
+            color: var(--accent-teal);
+        }
+        
+        .music-btn-accent:hover {
+            background-color: var(--accent-teal);
+            color: var(--dark-bg);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: currentColor;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+        
+        .music-note {
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .music-note:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        
+        .music-note:nth-child(3) {
+            animation-delay: 1s;
+        }
+        
+        .instrument-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .instrument-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .sound-wave {
+            position: relative;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .sound-wave span {
+            display: block;
+            width: 3px;
+            margin: 0 2px;
+            background: var(--primary-blue);
+            animation: sound-wave-animation 1.2s infinite ease-in-out;
+        }
+        
+        @keyframes sound-wave-animation {
+            0%, 100% { height: 10px; }
+            50% { height: 40px; }
+        }
+        
+        .sound-wave span:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+        
+        .sound-wave span:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+        
+        .sound-wave span:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+        
+        .sound-wave span:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+        
+        .sound-wave span:nth-child(6) {
+            animation-delay: 0.5s;
+        }
+        
+        .sound-wave span:nth-child(7) {
+            animation-delay: 0.6s;
+        }
+        
+        .sound-wave span:nth-child(8) {
+            animation-delay: 0.7s;
+        }
+        
+        .sound-wave span:nth-child(9) {
+            animation-delay: 0.8s;
+        }
+        
+        .sound-wave span:nth-child(10) {
+            animation-delay: 0.9s;
+        }
+        
+        .vinyl-record {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: #000;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            animation: spin 10s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .vinyl-record::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40%;
+            height: 40%;
+            border-radius: 50%;
+            background: #333;
+            z-index: 1;
+        }
+        
+        .vinyl-record::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10%;
+            height: 10%;
+            border-radius: 50%;
+            background: #666;
+            z-index: 2;
+        }
+        
+        .vinyl-grooves {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: repeating-radial-gradient(
+                circle at center,
+                #000 0px,
+                #000 2px,
+                #333 2px,
+                #333 4px
+            );
+            opacity: 0.3;
+        }
+        
+        .piano-keys {
+            display: flex;
+            height: 60px;
+        }
+        
+        .piano-key {
+            flex: 1;
+            background: white;
+            margin: 0 1px;
+            border-radius: 0 0 3px 3px;
+            transition: all 0.2s ease;
+        }
+        
+        .piano-key:hover {
+            background: #e0e0e0;
+            transform: translateY(2px);
+        }
+        
+        .piano-key-black {
+            position: absolute;
+            width: 60%;
+            height: 60%;
+            background: black;
+            border-radius: 0 0 3px 3px;
+            z-index: 1;
+            transform: translateX(-50%);
+        }
+        
+        .guitar-strings {
+            position: relative;
+            height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .guitar-string {
+            height: 2px;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.2));
+            position: relative;
+        }
+        
+        .guitar-string::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.8), transparent);
+            animation: string-vibration 2s infinite ease-in-out;
+            opacity: 0;
+        }
+        
+        @keyframes string-vibration {
+            0%, 100% { opacity: 0; transform: translate(-50%, -50%) scaleY(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scaleY(3); }
+        }
+        
+        .guitar-string:nth-child(1)::after {
+            animation-delay: 0s;
+        }
+        
+        .guitar-string:nth-child(2)::after {
+            animation-delay: 0.4s;
+        }
+        
+        .guitar-string:nth-child(3)::after {
+            animation-delay: 0.8s;
+        }
+        
+        .guitar-string:nth-child(4)::after {
+            animation-delay: 1.2s;
+        }
+        
+        .guitar-string:nth-child(5)::after {
+            animation-delay: 1.6s;
+        }
+        
+        .guitar-string:nth-child(6)::after {
+            animation-delay: 2s;
+        }
+        
+        .bg-music-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z' fill='%233b82f6' fill-opacity='0.1' fill-rule='nonzero'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--darker-bg);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-blue);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-indigo);
+        }
+    </style>
+</head>
+<body>
+    <!-- Background pattern -->
+    <div class="fixed inset-0 bg-music-pattern opacity-10 z-0"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-opacity-80 backdrop-filter backdrop-blur-lg" style="background-color: rgba(15, 20, 32, 0.8);">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold text-primary font-display">Luka</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-light-text hover:text-primary">Home</a>
+                    <a href="#about" class="nav-link text-light-text hover:text-primary">About</a>
+                    <a href="#teaching" class="nav-link text-light-text hover:text-primary">Teaching</a>
+                    <a href="#music" class="nav-link text-light-text hover:text-primary">Music</a>
+                    <a href="#projects" class="nav-link text-light-text hover:text-primary">Projects</a>
+                    <a href="#contact" class="nav-link text-light-text hover:text-primary">Contact</a>
+                </div>
+                <button id="menuBtn" class="md:hidden text-primary focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobile menu -->
+            <div id="mobileMenu" class="md:hidden hidden pt-4 pb-2">
+                <div class="flex flex-col space-y-3">
+                    <a href="#home" class="nav-link text-light-text hover:text-primary">Home</a>
+                    <a href="#about" class="nav-link text-light-text hover:text-primary">About</a>
+                    <a href="#teaching" class="nav-link text-light-text hover:text-primary">Teaching</a>
+                    <a href="#music" class="nav-link text-light-text hover:text-primary">Music</a>
+                    <a href="#projects" class="nav-link text-light-text hover:text-primary">Projects</a>
+                    <a href="#contact" class="nav-link text-light-text hover:text-primary">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="pt-28 pb-20 relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-5xl md:text-6xl font-bold mb-4 font-display">
+                        <span class="text-primary">Music</span> & 
+                        <span class="text-accent">Robotics</span>
+                    </h1>
+                    <h2 class="text-2xl md:text-3xl font-medium mb-6 text-muted-text">Luka | Aurinko Lab Engineering</h2>
+                    <p class="text-lg text-light-text mb-8">17-year-old musician and robotics instructor passionate about the harmony between technology and creativity.</p>
+                    <div class="flex space-x-4">
+                        <a href="#music" class="music-btn music-btn-primary">Explore Music</a>
+                        <a href="#teaching" class="music-btn music-btn-accent">Discover Teaching</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <!-- Vinyl record illustration -->
+                        <div class="vinyl-record mx-auto">
+                            <div class="vinyl-grooves"></div>
+                        </div>
+                        
+                        <!-- Sound wave overlay -->
+                        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+                            <div class="sound-wave">
+                                <span style="height: 20px;"></span>
+                                <span style="height: 30px;"></span>
+                                <span style="height: 15px;"></span>
+                                <span style="height: 25px;"></span>
+                                <span style="height: 35px;"></span>
+                                <span style="height: 25px;"></span>
+                                <span style="height: 15px;"></span>
+                                <span style="height: 30px;"></span>
+                                <span style="height: 20px;"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-20 relative overflow-hidden bg-darker-bg">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-primary font-display">About Luka</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="music-card music-card-primary p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full border-2 border-primary flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-primary font-display">Personal</h3>
+                    </div>
+                    <ul class="space-y-3 text-light-text">
+                        <li class="flex items-center">
+                            <span class="font-semibold w-32 text-primary">Name:</span>
+                            <span>Luka</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="font-semibold w-32 text-primary">Age:</span>
+                            <span>17 years</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="font-semibold w-32 text-primary">Location:</span>
+                            <span>Finland</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="font-semibold w-32 text-primary">Languages:</span>
+                            <span>Finnish, English</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="font-semibold w-32 text-primary">Education:</span>
+                            <span>High School Student</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="music-card music-card-accent p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full border-2 border-accent flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-accent font-display">Interests</h3>
+                    </div>
+                    <ul class="space-y-3 text-light-text">
+                        <li class="flex items-center">
+                            <span class="font-semibold w-32 text-accent">Music:</span>
+                            <span>Guitar, Piano, Synthesizers</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="font-semibold w-32 text-accent">Tech:</span>
+                            <span>Robotics, Engineering, Electronics</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="font-semibold w-32 text-accent">Teaching:</span>
+                            <span>Robotics for Youth</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="font-semibold w-32 text-accent">Hobbies:</span>
+                            <span>3D Printing, Composing Music</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="font-semibold w-32 text-accent">Genres:</span>
+                            <span>Electronic, Rock, Classical</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="music-card music-card-primary md:col-span-2 p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full border-2 border-primary flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-primary font-display">Biography</h3>
+                    </div>
+                    <div class="text-light-text space-y-4">
+                        <p>
+                            Hello! I'm Luka, a 17-year-old musician and robotics instructor from Finland. My journey into both music and engineering began early in life, with a curiosity about how things work and a passion for creating sounds.
+                        </p>
+                        <p>
+                            For the past two years, I've been teaching robotics and engineering at Aurinko Lab Engineering Project, where I help young students discover the exciting possibilities of technology through hands-on projects and creative problem-solving.
+                        </p>
+                        <p>
+                            Music has always been my other great passion. I play guitar, piano, and synthesizers, and I love exploring the intersection between music and technology. Whether I'm composing electronic music or building robots that can play instruments, I'm always looking for ways to blend these two worlds.
+                        </p>
+                        <p>
+                            Friends describe me as a good listener and conversationalist. I believe that both music and engineering require creativity, precision, and patience – qualities I try to bring to my teaching and my relationships with others.
+                        </p>
+                        <p>
+                            My goal is to inspire others to explore the harmony between technology and creativity, building a community where everyone feels welcome to learn, experiment, and create together.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Music Section -->
+    <section id="music" class="py-20 relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-primary font-display">Musical Journey</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+                <p class="mt-6 text-light-text max-w-3xl mx-auto">Music is not just a hobby, but a way of understanding the world. Through rhythm, melody, and harmony, I express ideas that words alone cannot capture.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-16">
+                <div class="music-card music-card-primary p-8">
+                    <h3 class="text-2xl font-bold mb-6 text-primary font-display">Instruments</h3>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div class="instrument-icon w-24 h-24 mx-auto mb-4 flex items-center justify-center">
+                                <svg class="w-20 h-20 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-primary">Guitar</h4>
+                            <p class="text-muted-text text-sm">Electric & Acoustic</p>
+                            <div class="mt-2">
+                                <div class="progress-bar">
+                                    <div class="progress-fill bg-primary" style="width: 95%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="instrument-icon w-24 h-24 mx-auto mb-4 flex items-center justify-center">
+                                <svg class="w-20 h-20 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="2" y="6" width="20" height="12" rx="1" stroke-width="1.5" />
+                                    <path d="M5 6V18" stroke-width="1.5" />
+                                    <path d="M8 6V18" stroke-width="1.5" />
+                                    <path d="M11 6V18" stroke-width="1.5" />
+                                    <path d="M14 6V18" stroke-width="1.5" />
+                                    <path d="M17 6V18" stroke-width="1.5" />
+                                    <path d="M20 6V18" stroke-width="1.5" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-primary">Piano</h4>
+                            <p class="text-muted-text text-sm">Classical & Digital</p>
+                            <div class="mt-2">
+                                <div class="progress-bar">
+                                    <div class="progress-fill bg-primary" style="width: 85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="instrument-icon w-24 h-24 mx-auto mb-4 flex items-center justify-center">
+                                <svg class="w-20 h-20 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="3" y="5" width="18" height="14" rx="1" stroke-width="1.5" />
+                                    <rect x="5" y="7" width="2" height="2" stroke-width="1.5" />
+                                    <rect x="8" y="7" width="2" height="2" stroke-width="1.5" />
+                                    <rect x="11" y="7" width="2" height="2" stroke-width="1.5" />
+                                    <rect x="14" y="7" width="2" height="2" stroke-width="1.5" />
+                                    <rect x="17" y="7" width="2" height="2" stroke-width="1.5" />
+                                    <rect x="5" y="10" width="2" height="2" stroke-width="1.5" />
+                                    <rect x="8" y="10" width="2" height="2" stroke-width="1.5" />
+                                    <rect x="11" y="10" width="2" height="2" stroke-width="1.5" />
+                                    <rect x="14" y="10" width="2" height="2" stroke-width="1.5" />
+                                    <rect x="17" y="10" width="2" height="2" stroke-width="1.5" />
+                                    <rect x="5" y="13" width="14" height="2" stroke-width="1.5" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-primary">Synthesizer</h4>
+                            <p class="text-muted-text text-sm">Analog & Digital</p>
+                            <div class="mt-2">
+                                <div class="progress-bar">
+                                    <div class="progress-fill bg-primary" style="width: 90%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="instrument-icon w-24 h-24 mx-auto mb-4 flex items-center justify-center">
+                                <svg class="w-20 h-20 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="12" cy="12" r="9" stroke-width="1.5" />
+                                    <circle cx="12" cy="12" r="4" stroke-width="1.5" />
+                                    <path d="M12 3V7" stroke-width="1.5" />
+                                    <path d="M12 17V21" stroke-width="1.5" />
+                                    <path d="M3 12H7" stroke-width="1.5" />
+                                    <path d="M17 12H21" stroke-width="1.5" />
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-primary">Drums</h4>
+                            <p class="text-muted-text text-sm">Electronic & Programming</p>
+                            <div class="mt-2">
+                                <div class="progress-bar">
+                                    <div class="progress-fill bg-primary" style="width: 75%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="music-card music-card-accent p-8">
+                    <h3 class="text-2xl font-bold mb-6 text-accent font-display">Musical Projects</h3>
+                    <div class="space-y-6">
+                        <div class="border border-accent p-4 rounded-lg">
+                            <div class="flex items-center mb-2">
+                                <div class="mr-4">
+                                    <span class="music-note text-2xl text-accent">♪</span>
+                                    <span class="music-note text-2xl text-accent">♫</span>
+                                    <span class="music-note text-2xl text-accent">♬</span>
+                                </div>
+                                <h4 class="font-bold text-accent">Electronic Compositions</h4>
+                            </div>
+                            <p class="text-light-text mb-3">Original electronic music compositions blending synthesizers, samples, and digital processing.</p>
+                            <button class="w-full py-2 border border-accent text-accent font-bold rounded-lg transition duration-300 hover:bg-accent hover:text-darker-bg text-sm">Listen</button>
+                        </div>
+                        
+                        <div class="border border-accent p-4 rounded-lg">
+                            <div class="flex items-center mb-2">
+                                <div class="mr-4">
+                                    <span class="music-note text-2xl text-accent">♪</span>
+                                    <span class="music-note text-2xl text-accent">♫</span>
+                                    <span class="music-note text-2xl text-accent">♬</span>
+                                </div>
+                                <h4 class="font-bold text-accent">Robotic Orchestra</h4>
+                            </div>
+                            <p class="text-light-text mb-3">A collection of robotic instruments that can play together, controlled by custom software.</p>
+                            <button class="w-full py-2 border border-accent text-accent font-bold rounded-lg transition duration-300 hover:bg-accent hover:text-darker-bg text-sm">Watch Demo</button>
+                        </div>
+                        
+                        <div class="border border-accent p-4 rounded-lg">
+                            <div class="flex items-center mb-2">
+                                <div class="mr-4">
+                                    <span class="music-note text-2xl text-accent">♪</span>
+                                    <span class="music-note text-2xl text-accent">♫</span>
+                                    <span class="music-note text-2xl text-accent">♬</span>
+                                </div>
+                                <h4 class="font-bold text-accent">DIY Synthesizer Workshop</h4>
+                            </div>
+                            <p class="text-light-text mb-3">Teaching materials for building simple synthesizers from basic electronic components.</p>
+                            <button class="w-full py-2 border border-accent text-accent font-bold rounded-lg transition duration-300 hover:bg-accent hover:text-darker-bg text-sm">Get Materials</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="music-card music-card-primary p-8">
+                <h3 class="text-2xl font-bold mb-6 text-primary font-display text-center">Musical Inspirations</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="border border-primary p-4 rounded-lg text-center">
+                        <h4 class="font-bold text-primary mb-2">Classical</h4>
+                        <p class="text-light-text text-sm mb-4">Bach, Debussy, and Chopin have influenced my approach to melody and harmony.</p>
+                        <div class="piano-keys relative h-12">
+                            <div class="piano-key"></div>
+                            <div class="piano-key"></div>
+                            <div class="piano-key"></div>
+                            <div class="piano-key"></div>
+                            <div class="piano-key"></div>
+                            <div class="piano-key"></div>
+                            <div class="piano-key"></div>
+                            <div class="piano-key-black absolute top-0 left-calc-1"></div>
+                            <div class="piano-key-black absolute top-0 left-calc-2"></div>
+                            <div class="piano-key-black absolute top-0 left-calc-4"></div>
+                            <div class="piano-key-black absolute top-0 left-calc-5"></div>
+                            <div class="piano-key-black absolute top-0 left-calc-6"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="border border-primary p-4 rounded-lg text-center">
+                        <h4 class="font-bold text-primary mb-2">Electronic</h4>
+                        <p class="text-light-text text-sm mb-4">Artists like Daft Punk, Jean-Michel Jarre, and Boards of Canada shape my electronic sound.</p>
+                        <div class="sound-wave">
+                            <span style="height: 10px;"></span>
+                            <span style="height: 20px;"></span>
+                            <span style="height: 30px;"></span>
+                            <span style="height: 40px;"></span>
+                            <span style="height: 30px;"></span>
+                            <span style="height: 20px;"></span>
+                            <span style="height: 10px;"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="border border-primary p-4 rounded-lg text-center">
+                        <h4 class="font-bold text-primary mb-2">Rock & Alternative</h4>
+                        <p class="text-light-text text-sm mb-4">Radiohead, Pink Floyd, and Sigur Rós inspire my approach to texture and atmosphere.</p>
+                        <div class="guitar-strings">
+                            <div class="guitar-string"></div>
+                            <div class="guitar-string"></div>
+                            <div class="guitar-string"></div>
+                            <div class="guitar-string"></div>
+                            <div class="guitar-string"></div>
+                            <div class="guitar-string"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <p class="text-light-text mb-6">Music is a universal language that transcends cultural and linguistic barriers. It has the power to evoke emotions, tell stories, and connect people in ways that nothing else can. Through my music, I aim to create experiences that resonate with listeners on a deep level.</p>
+                    <button class="music-btn music-btn-primary">Explore Compositions</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Teaching Section -->
+    <section id="teaching" class="py-20 relative overflow-hidden bg-darker-bg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-accent font-display">Teaching at Aurinko Lab</h2>
+                <div class="w-24 h-1 bg-accent mx-auto"></div>
+                <p class="mt-6 text-light-text max-w-3xl mx-auto">Guiding the next generation of engineers and innovators through hands-on robotics and engineering education.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="music-card music-card-accent p-6 text-center">
+                    <div class="mx-auto mb-6">
+                        <svg class="w-16 h-16 text-accent mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-accent font-display">Robo Beginners</h3>
+                    <p class="text-light-text mb-4">For ages 9-11. Introduction to basic robotics concepts, simple machines, and beginner-friendly programming. Build and control your first robot!</p>
+                    <div class="border-t border-accent pt-4 mt-4">
+                        <p class="text-accent font-mono">// Weekly classes</p>
+                        <p class="text-accent font-mono">// 75 minutes</p>
+                        <p class="text-accent font-mono">// Max 8 students</p>
+                    </div>
+                </div>
+                
+                <div class="music-card music-card-accent p-6 text-center">
+                    <div class="mx-auto mb-6">
+                        <svg class="w-16 h-16 text-accent mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-accent font-display">Tech Builders</h3>
+                    <p class="text-light-text mb-4">For ages 12-14. Intermediate robotics and engineering. Learn sensors, motors, and programming logic. Create autonomous robots that respond to their environment.</p>
+                    <div class="border-t border-accent pt-4 mt-4">
+                        <p class="text-accent font-mono">// Twice weekly</p>
+                        <p class="text-accent font-mono">// 90 minutes</p>
+                        <p class="text-accent font-mono">// Max 6 students</p>
+                    </div>
+                </div>
+                
+                <div class="music-card music-card-accent p-6 text-center">
+                    <div class="mx-auto mb-6">
+                        <svg class="w-16 h-16 text-accent mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-accent font-display">Engineering Lab</h3>
+                    <p class="text-light-text mb-4">For ages 15-18. Advanced robotics, electronics, and engineering principles. Design and build complex systems, learn CAD, and develop real-world solutions.</p>
+                    <div class="border-t border-accent pt-4 mt-4">
+                        <p class="text-accent font-mono">// Twice weekly</p>
+                        <p class="text-accent font-mono">// 120 minutes</p>
+                        <p class="text-accent font-mono">// Max 5 students</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="music-card music-card-primary p-8 mb-16">
+                <h3 class="text-2xl font-bold mb-6 text-primary font-display text-center">Teaching Philosophy</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <div class="space-y-6">
+                            <div class="flex">
+                                <div class="w-12 h-12 rounded-full border-2 border-primary flex items-center justify-center mr-4 flex-shrink-0">
+                                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-2 text-primary">Hands-On Learning</h4>
+                                    <p class="text-light-text">Engineering is best learned by doing. Students spend most of their time building, testing, and refining their creations in a supportive environment.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex">
+                                <div class="w-12 h-12 rounded-full border-2 border-primary flex items-center justify-center mr-4 flex-shrink-0">
+                                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-2 text-primary">Collaborative Innovation</h4>
+                                    <p class="text-light-text">Students learn to work in teams, combining their strengths to solve complex problems and create innovative solutions together.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="space-y-6">
+                            <div class="flex">
+                                <div class="w-12 h-12 rounded-full border-2 border-primary flex items-center justify-center mr-4 flex-shrink-0">
+                                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-2 text-primary">Creative Problem-Solving</h4>
+                                    <p class="text-light-text">Engineering is as much about creativity as it is about technical skills. Students are encouraged to think outside the box and find unique solutions.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex">
+                                <div class="w-12 h-12 rounded-full border-2 border-primary flex items-center justify-center mr-4 flex-shrink-0">
+                                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-2 text-primary">Friendly Atmosphere</h4>
+                                    <p class="text-light-text">Learning happens best in a positive environment. I strive to create a space where students feel comfortable asking questions and taking risks.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="music-card music-card-accent p-8">
+                    <h3 class="text-2xl font-bold mb-6 text-accent font-display">Student Projects</h3>
+                    <div class="space-y-6">
+                        <div class="border border-accent p-4 rounded-lg">
+                            <h4 class="font-bold text-accent mb-2">Autonomous Rover</h4>
+                            <p class="text-light-text mb-3">Students built a Mars rover-inspired robot that can navigate obstacles and collect environmental data.</p>
+                            <div class="flex justify-between text-sm text-muted-text">
+                                <span>Engineering Lab</span>
+                                <span>Ages 15-18</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-accent p-4 rounded-lg">
+                            <h4 class="font-bold text-accent mb-2">Smart Greenhouse</h4>
+                            <p class="text-light-text mb-3">Tech Builders created an automated plant care system with moisture sensors and automated watering.</p>
+                            <div class="flex justify-between text-sm text-muted-text">
+                                <span>Tech Builders</span>
+                                <span>Ages 12-14</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-accent p-4 rounded-lg">
+                            <h4 class="font-bold text-accent mb-2">Robotic Arm</h4>
+                            <p class="text-light-text mb-3">Robo Beginners built a simple robotic arm that can pick up and move small objects with precision.</p>
+                            <div class="flex justify-between text-sm text-muted-text">
+                                <span>Robo Beginners</span>
+                                <span>Ages 9-11</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="music-card music-card-primary p-8">
+                    <h3 class="text-2xl font-bold mb-6 text-primary font-display">Testimonials</h3>
+                    <div class="space-y-6">
+                        <div class="border border-primary p-4 rounded-lg">
+                            <p class="text-light-text mb-3">"Luka has an incredible way of explaining complex engineering concepts in a way that makes sense. My son now wants to be a robotics engineer because of his classes!"</p>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-primary">- Parent of Matias, 13</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-primary p-4 rounded-lg">
+                            <p class="text-light-text mb-3">"The way Luka combines music and technology in his teaching makes the classes so engaging. He's not just teaching robotics, he's inspiring creativity across disciplines."</p>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-primary">- Parent of Elina, 16</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-primary p-4 rounded-lg">
+                            <p class="text-light-text mb-3">"Luka is the best teacher! He's patient and always makes time to help when I'm stuck. The robots we build are awesome and actually work!"</p>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-primary">- Aleksi, 10</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <a href="#contact" class="music-btn music-btn-accent">Join Aurinko Lab</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-primary font-display">Featured Projects</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="music-card music-card-primary overflow-hidden">
+                    <div class="h-48 bg-gradient-to-r from-blue-900 to-indigo-900 flex items-center justify-center p-4">
+                        <svg class="w-24 h-24 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary font-display">Sonic Robotics</h3>
+                        <p class="text-light-text mb-4">A fusion of music and robotics. This project creates robots that can play physical instruments with precision, controlled by MIDI input or custom software.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-blue-900 bg-opacity-30 text-primary rounded-full text-sm">Arduino</span>
+                            <span class="px-3 py-1 bg-blue-900 bg-opacity-30 text-primary rounded-full text-sm">Servos</span>
+                            <span class="px-3 py-1 bg-blue-900 bg-opacity-30 text-primary rounded-full text-sm">MIDI</span>
+                        </div>
+                        <button class="w-full py-2 border-2 border-primary text-primary font-bold rounded-lg transition duration-300 hover:bg-primary hover:text-darker-bg">View Project</button>
+                    </div>
+                </div>
+                
+                <div class="music-card music-card-accent overflow-hidden">
+                    <div class="h-48 bg-gradient-to-r from-teal-900 to-emerald-900 flex items-center justify-center p-4">
+                        <svg class="w-24 h-24 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-accent font-display">Aurinko Explorer</h3>
+                        <p class="text-light-text mb-4">An educational robotics platform designed specifically for Aurinko Lab. Features modular components that allow students to build and program increasingly complex robots.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-teal-900 bg-opacity-30 text-accent rounded-full text-sm">Raspberry Pi</span>
+                            <span class="px-3 py-1 bg-teal-900 bg-opacity-30 text-accent rounded-full text-sm">Python</span>
+                            <span class="px-3 py-1 bg-teal-900 bg-opacity-30 text-accent rounded-full text-sm">3D Printing</span>
+                        </div>
+                        <button class="w-full py-2 border-2 border-accent text-accent font-bold rounded-lg transition duration-300 hover:bg-accent hover:text-darker-bg">View Project</button>
+                    </div>
+                </div>
+                
+                <div class="music-card music-card-amber overflow-hidden">
+                    <div class="h-48 bg-gradient-to-r from-amber-900 to-orange-900 flex items-center justify-center p-4">
+                        <svg class="w-24 h-24 text-accent-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-accent-amber font-display">Synth Workshop</h3>
+                        <p class="text-light-text mb-4">A DIY synthesizer project that teaches both electronics and music theory. Students build their own electronic instruments while learning about sound synthesis.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-amber-900 bg-opacity-30 text-accent-amber rounded-full text-sm">Electronics</span>
+                            <span class="px-3 py-1 bg-amber-900 bg-opacity-30 text-accent-amber rounded-full text-sm">Audio</span>
+                            <span class="px-3 py-1 bg-amber-900 bg-opacity-30 text-accent-amber rounded-full text-sm">PCB Design</span>
+                        </div>
+                        <button class="w-full py-2 border-2 border-accent-amber text-accent-amber font-bold rounded-lg transition duration-300 hover:bg-accent-amber hover:text-darker-bg">View Project</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold mb-8 text-center text-accent font-display">Teaching Resources</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="music-card music-card-primary p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full border-2 border-primary flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                </svg>
+                            </div>
+                            <h4 class="text-xl font-bold text-primary font-display">Learning Materials</h4>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="text-light-text">Introduction to Robotics Handbook</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="text-light-text">Arduino Programming Guide</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="text-light-text">Electronics Fundamentals</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="text-light-text">3D Design for Robotics</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="text-light-text">Music & Technology Integration</span>
+                            </li>
+                        </ul>
+                        <div class="mt-6">
+                            <button class="w-full py-2 border-2 border-primary text-primary font-bold rounded-lg transition duration-300 hover:bg-primary hover:text-darker-bg">Access Materials</button>
+                        </div>
+                    </div>
+                    
+                    <div class="music-card music-card-accent p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full border-2 border-accent flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <h4 class="text-xl font-bold text-accent font-display">Video Tutorials</h4>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="text-light-text">Building Your First Robot</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="text-light-text">Arduino Programming Basics</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="text-light-text">Sensors & Actuators</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="text-light-text">3D Printing for Robotics</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="text-light-text">Building a DIY Synthesizer</span>
+                            </li>
+                        </ul>
+                        <div class="mt-6">
+                            <button class="w-full py-2 border-2 border-accent text-accent font-bold rounded-lg transition duration-300 hover:bg-accent hover:text-darker-bg">Watch Tutorials</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative overflow-hidden bg-darker-bg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-primary font-display">Get in Touch</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="music-card music-card-primary p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-6 text-primary font-display">Contact Info</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 rounded-full border-2 border-primary flex items-center justify-center mr-4">
+                                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-primary">Email</h4>
+                                        <p class="text-light-text">luka@aurinkolab.fi</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 rounded-full border-2 border-primary flex items-center justify-center mr-4">
+                                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-primary">Location</h4>
+                                        <p class="text-light-text">Aurinko Lab, Helsinki, Finland</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 rounded-full border-2 border-primary flex items-center justify-center mr-4">
+                                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-primary">Teaching Hours</h4>
+                                        <p class="text-light-text">Monday - Friday: 3PM - 7PM</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 rounded-full border-2 border-primary flex items-center justify-center mr-4">
+                                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-primary">Social Media</h4>
+                                        <div class="flex space-x-4 mt-2">
+                                            <a href="#" class="text-primary hover:text-accent transition-colors">
+                                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path>
+                                                </svg>
+                                            </a>
+                                            <a href="#" class="text-primary hover:text-accent transition-colors">
+                                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path>
+                                                </svg>
+                                            </a>
+                                            <a href="#" class="text-primary hover:text-accent transition-colors">
+                                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"></path>
+                                                </svg>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-2xl font-bold mb-6 text-primary font-display">Send a Message</h3>
+                            <form class="space-y-4">
+                                <div>
+                                    <label for="name" class="block text-light-text mb-2">Name</label>
+                                    <input type="text" id="name" class="w-full px-4 py-2 bg-dark-bg border border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-light-text">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-light-text mb-2">Email</label>
+                                    <input type="email" id="email" class="w-full px-4 py-2 bg-dark-bg border border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-light-text">
+                                </div>
+                                <div>
+                                    <label for="subject" class="block text-light-text mb-2">Subject</label>
+                                    <input type="text" id="subject" class="w-full px-4 py-2 bg-dark-bg border border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-light-text">
+                                </div>
+                                <div>
+                                    <label for="message" class="block text-light-text mb-2">Message</label>
+                                    <textarea id="message" rows="4" class="w-full px-4 py-2 bg-dark-bg border border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-light-text"></textarea>
+                                </div>
+                                <div>
+                                    <button type="submit" class="w-full py-2 bg-primary text-darker-bg font-bold rounded-lg transition duration-300 hover:bg-opacity-90">Send Message</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-8 bg-darker-bg">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <a href="#" class="text-xl font-bold text-primary font-display">Luka</a>
+                    <p class="text-muted-text mt-2">Music & Robotics Instructor</p>
+                </div>
+                <div class="flex space-x-8">
+                    <a href="#home" class="text-light-text hover:text-primary">Home</a>
+                    <a href="#about" class="text-light-text hover:text-primary">About</a>
+                    <a href="#teaching" class="text-light-text hover:text-primary">Teaching</a>
+                    <a href="#music" class="text-light-text hover:text-primary">Music</a>
+                    <a href="#projects" class="text-light-text hover:text-primary">Projects</a>
+                    <a href="#contact" class="text-light-text hover:text-primary">Contact</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-muted-text">&copy; 2023 Luka | Aurinko Lab Engineering. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        // Form submission (demo only)
+        const contactForm = document.querySelector('form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your message! This is a demo form, so no message was actually sent.');
+                contactForm.reset();
+            });
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9682cb72821a4c8a',t:'MTc1NDAyNDY2Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
